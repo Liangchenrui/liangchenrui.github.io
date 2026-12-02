@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Liang Chenrui">
+  <meta name="theme-color" content="#fffff8">
+  <title>工作 · 梁晨锐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&amp;family=Noto+Sans+SC:wght@400&amp;family=Noto+Serif+SC:wght@400&amp;family=Vollkorn:wght@400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/native.css">
+</head>
+<body class="work">
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="wrapper header-inner">
+      <a class="site-title" href="/">梁晨锐</a>
+      <nav class="site-nav" aria-label="主导航">
+        <div class="desktop-navigation"><a class="page-link" href="/work/" aria-current="page">工作</a>
+          <a class="page-link" href="/life/">生活</a>
+          <a class="page-link" href="/posts/">文章</a></div>
+        <details class="mobile-navigation">
+          <summary>Menu</summary>
+          <a class="page-link" href="/work/" aria-current="page">工作</a>
+          <a class="page-link" href="/life/">生活</a>
+          <a class="page-link" href="/posts/">文章</a>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-content" tabindex="-1">
+    <div class="wrapper">
+      <h1 class="page-title">工作</h1>
+    <div class="cases">
+      <article class="case" id="intent-hub">
+        <h2>Intent Hub：面向Agent/Skill的意图识别与路由分发层</h2>
+        <p class="case-meta"><span>独立开发者 / 项目负责人</span><span>2026.01至今</span></p>
+        <ul class="case-bullets"><li>构建并实现了基于向量相似度的意图路由引擎，对用户请求进行语义检索、阈值判定和目标分发，提供自动诊断与纠偏修复能力；相较 LLM 路由方案，平均时延降低 90%、准确率提升10%。</li><li>打通 “Web 管理台 + Flask API + CLI/SDK”全链路，支持租户级路由管理、Skill 路径扫描、路由分布与冲突可视化分析、反馈驱动纠偏等能力，为Claude Code 等 Agent 工具提供 Skill 全生命周期管理。</li><li>相关系统成果以第一作者论文形式被 IJCAI-ECAI 2026 录用。<br><a href="https://www.ijcai.org/proceedings/2026/976">Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems</a></li><li>技术栈：Flask、Qdrant、UMAP、LangChain、Vue 3、Python CLI/SDK</li></ul>
+      </article>
+      <article class="case" id="meituan">
+        <h2>北京三快网络科技有限公司（美团）</h2>
+        <p class="case-meta"><span>Java后端开发工程师</span><span>2024.09 - 2024.12</span></p>
+        <p>美团酒旅增长，围绕用户站外触达与增长策略落地，构建用户画像与运营策略触达链路，提升业务转化。</p>
+        <ul class="case-bullets"><li>独立负责跨业务线触达链路搭建，支持新业务模式下的策略匹配和优惠券预校验，实现人群差异化投放。</li><li>构建机票降价提醒触达策略，日均 Push 达 120 万次，有效提升用户回访与下单转化贡献约 600 单。</li><li>通过 AB 实验与数开团队共建多场景触达建设数据看板，实现策略效果可视化与数据驱动优化。</li><li>定位定时脚本中外部接口耗时上涨，提出治理方案并推动优化，将接口平均耗时缩短约5ms。</li><li>技术栈：Spring Boot、MySQL、Redis、Kafka、Thrift</li></ul>
+      </article>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrapper">
+      <h2 class="footer-heading">梁晨锐</h2>
+      <div class="footer-columns">
+        <div>Liang Chenrui</div>
+        <ul class="social-list"><li><a href="https://github.com/Liangchenrui">GitHub</a></li><li>简历 PDF · 待上传</li></ul>
+        <div><p>记录研究、工程实现与持续学习中的关键问题，而不是只展示结论。</p><p class="copyright">© 2026 Liang Chenrui</p></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
