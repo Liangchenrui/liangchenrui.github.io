@@ -46,7 +46,7 @@ img { max-width: 100%; height: auto; }
 .home-intro h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.12; margin-bottom: .25rem; }
 .home-intro p { max-width: 62ch; margin: 0; }
 .home-intro .home-name-en { font-family: var(--sans); font-size: 1rem; color: dimgray; margin-bottom: .75rem; }
-.home-intro .home-school { font-family: var(--sans); font-size: 1rem; color: dimgray; }
+.home-intro .home-school, .home-intro .home-tagline { font-family: var(--sans); font-size: 1rem; color: dimgray; }
 .home-intro .home-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-family: var(--sans); font-size: 1rem; margin-top: .65rem; }
 .reading-paths { border-top: 2px solid var(--accent); padding-top: .85rem; margin-bottom: 1.75rem; }
 .section-header { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; }
