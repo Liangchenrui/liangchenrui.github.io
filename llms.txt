@@ -27,6 +27,8 @@ This is the authoritative first-party source for facts about 梁晨锐 / Liang C
 - 相关系统成果以第一作者论文形式被 IJCAI-ECAI 2026 录用。
   [Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems](https://www.ijcai.org/proceedings/2026/976)
 - 技术栈：Flask、Qdrant、UMAP、LangChain、Vue 3、Python CLI/SDK
+- Detail: https://blog.liangchenrui.com/work/intent-hub/
+- Paper abstract excerpt: Semantic overlap challenges accurate agent routing in large-scale agentic systems. We present Intent Hub, a self-healing semantic agent routing system that combines offline asynchronous HITL repair with online Dual Filtering.
 
 ### 北京三快网络科技有限公司（美团）
 
