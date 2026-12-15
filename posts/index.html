@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Liang Chenrui">
-  <meta name="theme-color" content="#fffff8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#111110">
+  <script>
+    function applyTheme(theme) {
+      if (theme !== 'light' && theme !== 'dark') return;
+      document.documentElement.dataset.theme = theme;
+      for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+        meta.media = meta.dataset.scheme === theme ? 'all' : 'not all';
+      }
+    }
+    try { applyTheme(localStorage.getItem('theme')); } catch {}
+  </script>
   <title>文章 · 梁晨锐</title>
   <meta name="description" content="梁晨锐的文章列表：AI Agent、研究复盘与技术笔记。">
   <link rel="canonical" href="https://blog.liangchenrui.com/posts/">
@@ -19,25 +31,34 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&amp;family=Noto+Sans+SC:wght@400&amp;family=Noto+Serif+SC:wght@400&amp;family=Vollkorn:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/native.css">
 </head>
 <body class="posts">
   <a class="skip-link" href="#main-content">跳至主要内容</a>
   <header class="site-header">
     <div class="wrapper header-inner">
-      <a class="site-title" href="/">梁晨锐</a>
+      <a class="site-title" href="/"><img src="/avatar.jpg" alt="" width="32" height="32">梁晨锐</a>
       <nav class="site-nav" aria-label="主导航">
         <div class="desktop-navigation"><a class="page-link" href="/work/">工作</a>
           <a class="page-link" href="/life/">生活</a>
           <a class="page-link" href="/posts/" aria-current="page">文章</a></div>
         <details class="mobile-navigation">
           <summary>Menu</summary>
-          <a class="page-link" href="/work/">工作</a>
+          <div class="menu-panel"><a class="page-link" href="/work/">工作</a>
           <a class="page-link" href="/life/">生活</a>
-          <a class="page-link" href="/posts/" aria-current="page">文章</a>
+          <a class="page-link" href="/posts/" aria-current="page">文章</a></div>
         </details>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="切换深色/浅色模式" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
   <main id="main-content" class="page-content" tabindex="-1">
@@ -112,5 +133,25 @@
       </div>
     </div>
   </footer>
+  <script>
+    const toggle = document.querySelector('.theme-toggle');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const theme = getComputedStyle(document.documentElement).colorScheme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch {}
+    });
+
+    const menu = document.querySelector('.mobile-navigation');
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (menu.open && event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  </script>
 </body>
 </html>

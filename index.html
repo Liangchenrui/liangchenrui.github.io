@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Liang Chenrui">
-  <meta name="theme-color" content="#fffff8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#111110">
+  <script>
+    function applyTheme(theme) {
+      if (theme !== 'light' && theme !== 'dark') return;
+      document.documentElement.dataset.theme = theme;
+      for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+        meta.media = meta.dataset.scheme === theme ? 'all' : 'not all';
+      }
+    }
+    try { applyTheme(localStorage.getItem('theme')); } catch {}
+  </script>
   <title>梁晨锐 · AI全栈开发工程师</title>
   <meta name="description" content="AI全栈开发工程师，北京邮电大学计算机学院硕士在读。Intent Hub（IJCAI-ECAI 2026）第一作者。">
   <link rel="canonical" href="https://blog.liangchenrui.com/">
@@ -19,25 +31,34 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://blog.liangchenrui.com/","mainEntity":{"@type":"Person","@id":"https://blog.liangchenrui.com/#person","name":"梁晨锐","alternateName":["Liang Chenrui","Liangchenrui"],"url":"https://blog.liangchenrui.com/","image":"https://blog.liangchenrui.com/avatar.jpg","jobTitle":"AI全栈开发工程师","description":"AI全栈开发工程师，北京邮电大学计算机学院硕士在读","affiliation":{"@type":"CollegeOrUniversity","name":"北京邮电大学","alternateName":"Beijing University of Posts and Telecommunications","department":{"@type":"Organization","name":"计算机学院","alternateName":"School of Computer Science"}},"email":"mailto:liang_chenrui@126.com","sameAs":["https://github.com/Liangchenrui"],"knowsAbout":["AI agents","agent routing","semantic routing","full-stack development"]}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&amp;family=Noto+Sans+SC:wght@400&amp;family=Noto+Serif+SC:wght@400&amp;family=Vollkorn:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/native.css">
 </head>
 <body class="home">
   <a class="skip-link" href="#main-content">跳至主要内容</a>
   <header class="site-header">
     <div class="wrapper header-inner">
-      <a class="site-title" href="/">梁晨锐</a>
+      <a class="site-title" href="/"><img src="/avatar.jpg" alt="" width="32" height="32">梁晨锐</a>
       <nav class="site-nav" aria-label="主导航">
         <div class="desktop-navigation"><a class="page-link" href="/work/">工作</a>
           <a class="page-link" href="/life/">生活</a>
           <a class="page-link" href="/posts/">文章</a></div>
         <details class="mobile-navigation">
           <summary>Menu</summary>
-          <a class="page-link" href="/work/">工作</a>
+          <div class="menu-panel"><a class="page-link" href="/work/">工作</a>
           <a class="page-link" href="/life/">生活</a>
-          <a class="page-link" href="/posts/">文章</a>
+          <a class="page-link" href="/posts/">文章</a></div>
         </details>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="切换深色/浅色模式" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
   <main id="main-content" class="page-content" tabindex="-1">
@@ -56,7 +77,7 @@
       <div class="reading-grid">
         <div class="reading-path">
           <h3>工作</h3>
-          <ul><li><a href="/work/#intent-hub">Intent Hub：面向Agent/Skill的意图识别与路由分发层</a>&emsp;<a href="https://intenthub.liangchenrui.com" target="_blank" rel="noopener">在线体验 →</a></li><li><a href="/work/#meituan">美团 · Java后端开发工程师</a></li></ul>
+          <ul><li><a href="/work/#intent-hub">Intent Hub：面向Agent/Skill的意图识别与路由分发层</a><span hidden>&emsp;</span><a class="demo-link" href="https://intenthub.liangchenrui.com" target="_blank" rel="noopener">在线体验 →</a></li><li><a href="/work/#meituan">美团 · Java后端开发工程师</a></li></ul>
         </div>
         <div class="reading-path">
           <h3>Agent</h3>
@@ -66,7 +87,7 @@
     </section>
     <section class="home-recent">
       <div class="section-header"><h2>近期文章</h2><a href="/posts/">全部文章</a></div>
-      <article class="post-card">
+      <div class="post-list"><article class="post-card">
         <div class="post-meta"><time datetime="2026-04-10">2026 年 4 月 10 日</time></div>
         <h3><a href="https://blog.liangchenrui.com/2026/04/10/竞赛记录-一个设计失败却能跑的Research Agent/">竞赛记录-一个设计失败却能跑的Research Agent</a></h3>
         <p>复盘寻找 AI 全能王”阿里云 Data+AI 工程师全球大奖赛</p>
@@ -90,7 +111,7 @@
         <div class="post-meta"><time datetime="2025-06-03">2025 年 6 月 3 日</time></div>
         <h3><a href="https://blog.liangchenrui.com/2025/06/03/电脑重装配置指南（Win11)/">电脑重装配置指南（Win11)</a></h3>
         <p>换新电脑或电脑系统重装后，可以按照以下指南重新配置一个适用于开发的编程环境。本指南内容为笔者按照自己的习惯和开发需求编写，仅供参考。</p>
-      </article>
+      </article></div>
     </section>
     <p class="home-more">也可以从「<a href="/work/">工作</a>」和「<a href="/life/">生活</a>」看起。</p>
     </div>
@@ -105,5 +126,25 @@
       </div>
     </div>
   </footer>
+  <script>
+    const toggle = document.querySelector('.theme-toggle');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const theme = getComputedStyle(document.documentElement).colorScheme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch {}
+    });
+
+    const menu = document.querySelector('.mobile-navigation');
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (menu.open && event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  </script>
 </body>
 </html>

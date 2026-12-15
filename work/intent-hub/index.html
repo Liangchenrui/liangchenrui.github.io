@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Liang Chenrui">
-  <meta name="theme-color" content="#fffff8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#111110">
+  <script>
+    function applyTheme(theme) {
+      if (theme !== 'light' && theme !== 'dark') return;
+      document.documentElement.dataset.theme = theme;
+      for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+        meta.media = meta.dataset.scheme === theme ? 'all' : 'not all';
+      }
+    }
+    try { applyTheme(localStorage.getItem('theme')); } catch {}
+  </script>
   <title>Intent Hub · 梁晨锐</title>
   <meta name="description" content="Intent Hub：面向Agent/Skill的意图识别与路由分发层，独立开发者 / 项目负责人。相关系统成果以第一作者论文形式被 IJCAI-ECAI 2026 录用。">
   <link rel="canonical" href="https://blog.liangchenrui.com/work/intent-hub/">
@@ -19,25 +31,34 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"Intent Hub：面向Agent/Skill的意图识别与路由分发层","url":"https://blog.liangchenrui.com/work/intent-hub/","author":{"@id":"https://blog.liangchenrui.com/#person","name":"梁晨锐"}},{"@type":"ScholarlyArticle","headline":"Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems","name":"Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems","url":"https://www.ijcai.org/proceedings/2026/976","author":{"@id":"https://blog.liangchenrui.com/#person","name":"梁晨锐"},"publisher":{"@type":"Organization","name":"IJCAI-ECAI 2026"},"abstract":"Semantic overlap challenges accurate agent routing in large-scale agentic systems. We present Intent Hub, a self-healing semantic agent routing system that combines offline asynchronous HITL repair with online Dual Filtering. LLM-generated positive and adversarial negative utterances help construct explicit decision boundaries, enabling interpretable millisecond-level routing. Intent Hub further supports interactive semantic debugging, allowing developers to diagnose conflicts, repair rules, and observe online routing changes."}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&amp;family=Noto+Sans+SC:wght@400&amp;family=Noto+Serif+SC:wght@400&amp;family=Vollkorn:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/native.css">
 </head>
 <body class="work">
   <a class="skip-link" href="#main-content">跳至主要内容</a>
   <header class="site-header">
     <div class="wrapper header-inner">
-      <a class="site-title" href="/">梁晨锐</a>
+      <a class="site-title" href="/"><img src="/avatar.jpg" alt="" width="32" height="32">梁晨锐</a>
       <nav class="site-nav" aria-label="主导航">
         <div class="desktop-navigation"><a class="page-link" href="/work/" aria-current="page">工作</a>
           <a class="page-link" href="/life/">生活</a>
           <a class="page-link" href="/posts/">文章</a></div>
         <details class="mobile-navigation">
           <summary>Menu</summary>
-          <a class="page-link" href="/work/" aria-current="page">工作</a>
+          <div class="menu-panel"><a class="page-link" href="/work/" aria-current="page">工作</a>
           <a class="page-link" href="/life/">生活</a>
-          <a class="page-link" href="/posts/">文章</a>
+          <a class="page-link" href="/posts/">文章</a></div>
         </details>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="切换深色/浅色模式" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
   <main id="main-content" class="page-content" tabindex="-1">
@@ -46,7 +67,7 @@
     <article class="case">
       <h2>Intent Hub：面向Agent/Skill的意图识别与路由分发层</h2>
       <p class="case-meta">独立开发者 / 项目负责人 · 2026.01至今</p>
-      <p><a href="https://intenthub.liangchenrui.com" target="_blank" rel="noopener">在线体验 →</a></p>
+      <p><a class="demo-link" href="https://intenthub.liangchenrui.com" target="_blank" rel="noopener">在线体验 →</a></p>
       <ul class="case-bullets"><li>构建并实现了基于向量相似度的意图路由引擎，对用户请求进行语义检索、阈值判定和目标分发，提供自动诊断与纠偏修复能力；相较 LLM 路由方案，平均时延降低 90%、准确率提升10%。</li><li>打通 “Web 管理台 + Flask API + CLI/SDK”全链路，支持租户级路由管理、Skill 路径扫描、路由分布与冲突可视化分析、反馈驱动纠偏等能力，为Claude Code 等 Agent 工具提供 Skill 全生命周期管理。</li><li>相关系统成果以第一作者论文形式被 IJCAI-ECAI 2026 录用。<br><a href="https://www.ijcai.org/proceedings/2026/976">Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems</a></li><li>技术栈：Flask、Qdrant、UMAP、LangChain、Vue 3、Python CLI/SDK</li></ul>
       <section class="case-abstract">
         <h2>论文摘要 / Abstract</h2>
@@ -68,5 +89,25 @@
       </div>
     </div>
   </footer>
+  <script>
+    const toggle = document.querySelector('.theme-toggle');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const theme = getComputedStyle(document.documentElement).colorScheme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch {}
+    });
+
+    const menu = document.querySelector('.mobile-navigation');
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (menu.open && event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  </script>
 </body>
 </html>
