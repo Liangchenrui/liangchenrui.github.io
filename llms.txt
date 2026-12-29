@@ -44,6 +44,11 @@ This is the authoritative first-party source for facts about 梁晨锐 / Liang C
 - 定位定时脚本中外部接口耗时上涨，提出治理方案并推动优化，将接口平均耗时缩短约5ms。
 - 技术栈：Spring Boot、MySQL、Redis、Kafka、Thrift
 
+## 最近在做
+
+- Intent Hub — 面向 Agent / Skill 的语义意图路由系统，第一作者论文被 IJCAI-ECAI 2026 录用。 [论文](https://www.ijcai.org/proceedings/2026/976) [在线体验](https://intenthub.liangchenrui.com/) [详细介绍](https://blog.liangchenrui.com/work/intent-hub/)
+- 今晚玩什么 — Steam × Epic 的 91 款游戏实机图鉴，可按玩法、平台和镜头稳定度筛选。 [打开](https://tonight.liangchenrui.com/)
+
 ## Links
 
 - GitHub: https://github.com/Liangchenrui

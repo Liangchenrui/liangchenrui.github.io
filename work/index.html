@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Liang Chenrui">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f7f7f5">
-  <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#111110">
+  <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f4f1ea">
+  <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#151412">
+  <noscript><style>.theme-toggle { display: none }</style></noscript>
   <script>
     function applyTheme(theme) {
       if (theme !== 'light' && theme !== 'dark') return;
@@ -29,9 +30,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems","name":"Intent Hub: A Self-Healing Semantic Agent Routing System for Resolving Overlap in Agentic Systems","author":{"@id":"https://blog.liangchenrui.com/#person","name":"梁晨锐"},"url":"https://www.ijcai.org/proceedings/2026/976","publisher":{"@type":"Organization","name":"IJCAI-ECAI 2026"}}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/native.css">
   <script data-goatcounter="https://stats.liangchenrui.com/count" async src="https://stats.liangchenrui.com/count.js"></script>
 </head>
@@ -39,19 +38,19 @@
   <a class="skip-link" href="#main-content">跳至主要内容</a>
   <header class="site-header">
     <div class="wrapper header-inner">
-      <a class="site-title" href="/"><img src="/avatar.jpg" alt="" width="32" height="32">梁晨锐</a>
+      <a class="site-title" href="/"><img src="/avatar.jpg" alt="" width="48" height="48"><span class="site-name">梁晨锐</span><span class="name-en" lang="en">Liang Chenrui</span></a>
       <nav class="site-nav" aria-label="主导航">
         <div class="desktop-navigation"><a class="page-link" href="/work/" aria-current="page">工作</a>
           <a class="page-link" href="/life/">生活</a>
           <a class="page-link" href="/posts/">文章</a></div>
         <details class="mobile-navigation">
-          <summary>Menu</summary>
+          <summary>菜单</summary>
           <div class="menu-panel"><a class="page-link" href="/work/" aria-current="page">工作</a>
           <a class="page-link" href="/life/">生活</a>
           <a class="page-link" href="/posts/">文章</a></div>
         </details>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="切换深色/浅色模式" hidden>
+      <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
           <g class="sun">
@@ -83,20 +82,21 @@
   </main>
   <footer class="site-footer">
     <div class="wrapper">
-      <h2 class="footer-heading">梁晨锐</h2>
-      <div class="footer-columns">
-        <div>Liang Chenrui</div>
-        <ul class="social-list"><li><a href="https://github.com/Liangchenrui">GitHub</a></li><li>简历 PDF · 待上传</li></ul>
-        <div><p>记录研究、工程实现与持续学习中的关键问题，而不是只展示结论。</p><p class="copyright">© 2026 Liang Chenrui</p></div>
-      </div>
+      <span>© 2023–2026 Liang Chenrui</span>
+      <span>已发布 11 篇文章，累计约 1.97 万字</span>
     </div>
   </footer>
   <script>
     const toggle = document.querySelector('.theme-toggle');
-    toggle.hidden = false;
+    function syncToggle() {
+      toggle.setAttribute('aria-pressed', getComputedStyle(document.documentElement).colorScheme === 'dark');
+    }
+    syncToggle();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncToggle);
     toggle.addEventListener('click', () => {
       const theme = getComputedStyle(document.documentElement).colorScheme === 'dark' ? 'light' : 'dark';
       applyTheme(theme);
+      syncToggle();
       try { localStorage.setItem('theme', theme); } catch {}
     });
 
