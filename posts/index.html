@@ -154,5 +154,22 @@
       }
     });
   </script>
+  <script>
+(()=>{let d=document,l=location,k='annotate-token',h=l.hash.startsWith('#'+k+'='),q=new URLSearchParams(l.search).has('annotate'),s,t;
+if(h){let v=l.hash.slice(16);history.replaceState(null,'',l.pathname+l.search);try{localStorage[k]=v}catch{}}
+function run(open){
+let ok=false;
+try{let [p,a,b]=localStorage[k].split('.'),x=JSON.parse(atob(p.replace(/-/g,'+').replace(/_/g,'/'))).exp;ok=b===undefined&&/^[\w-]+$/.test(p)&&/^[a-f0-9]+$/i.test(a)&&Number.isFinite(x)&&x*1000>Date.now()}catch{}
+if(!ok){
+if(q&&!t){t=d.body.appendChild(d.createElement('div'));t.attachShadow({mode:'open'}).innerHTML='<a style="position:fixed;bottom:16px;right:16px;padding:8px 14px;background:var(--paper);color:var(--accent);border:1px solid var(--rule);font:14px var(--sans)" href="https://annotate.liangchenrui.com/login?return='+encodeURIComponent(l.pathname)+'">登录以批注</a>'}
+return}
+if(!open)return;
+let f=()=>window.__siteAnnotate.toggle();
+if(window.__siteAnnotate)f();else if(!s){s=d.createElement('script');s.src='/annotate/annotate.js';s.onload=()=>{s=null;f()};s.onerror=()=>s=null;d.head.append(s)}
+}
+try{if(h||q||sessionStorage["annotate-focus"])run(h||!!sessionStorage["annotate-focus"])}catch{}
+addEventListener('keydown',e=>{let a=e.target.id==='site-annotate-root'?e.target:e.composedPath()[0];if(e.altKey&&e.shiftKey&&e.code==='KeyA'&&!e.repeat&&!a.isContentEditable&&!a.matches?.('input,textarea'))run(true)})
+})();
+  </script>
 </body>
 </html>
